@@ -1,0 +1,51 @@
+{
+  "tiers": {
+    "quick": [
+      {
+        "targets": [
+          "26.3-fabric"
+        ],
+        "mode": "server",
+        "script": "server/smoke.txt"
+      }
+    ],
+    "servers": [
+      {
+        "targets": "all",
+        "mode": "server",
+        "script": "server/smoke.txt"
+      }
+    ],
+    "features": [
+      {
+        "targets": "all",
+        "mode": "client",
+        "script": "client/features.txt"
+      }
+    ],
+    "full": [
+      {
+        "targets": "all",
+        "mode": "server",
+        "script": "server/smoke.txt"
+      },
+      {
+        "targets": "all",
+        "mode": "client",
+        "script": "client/features.txt"
+      },
+      {
+        "targets": "all",
+        "mode": "client",
+        "script": "client/worldtype.txt"
+      }
+    ],
+    "worldtype": [
+      {
+        "targets": "all",
+        "mode": "client",
+        "script": "client/worldtype.txt"
+      }
+    ]
+  }
+}

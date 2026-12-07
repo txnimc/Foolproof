@@ -1,0 +1,4 @@
+[
+  {"from": "minecraft.gui.screen()", "to": "minecraft.screen", "when": "<26.3"},
+  {"from": "minecraft.gui.setScreen(", "to": "minecraft.setScreen(", "when": "<26.3"}
+]

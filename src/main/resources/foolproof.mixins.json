@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "toni.foolproof.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "CommandsMixin",
+    "CrashReportMixin",
+    "MinecraftServerMixin",
+    "ServerPlayerMixin"
+  ],
+  "client": [
+    "client.ClientPacketListenerMixin",
+    "client.DisconnectedScreenMixin",
+    "client.MinecraftMixin",
+    "client.WorldCreationUiStateMixin"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "plugin": "toni.foolproof.mixin.FoolproofMixinPlugin"
+}

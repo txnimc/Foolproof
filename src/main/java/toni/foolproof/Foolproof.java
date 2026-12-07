@@ -1,163 +1,35 @@
 package toni.foolproof;
 
-import lombok.SneakyThrows;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.minecraft.server.MinecraftServer;
-import toni.foolproof.features.VoidGraveReminder;
-import toni.foolproof.foundation.FoolproofPersistentData;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.core.Logger;
+import toni.foolproof.config.AllConfigs;
+import toni.foolproof.platform.Platform;
+import toni.foolproof.playtest.PlaytestBoot;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import java.lang.reflect.Field;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicLong;
+/**
+ * Common entry point. Every loader's entry class (platform/<loader>) calls {@link #init} first, on the client and on
+ * a dedicated server. Keep loader-specific code out of here: ask {@link Platform#get()} for what differs.
+ */
+public final class Foolproof {
+    public static final String MOD_ID = "foolproof";
+    public static final String NAME = "Foolproof";
+    public static final Logger LOG = LoggerFactory.getLogger(NAME);
 
-import org.apache.logging.log4j.core.LogEvent;
-import org.apache.logging.log4j.core.filter.AbstractFilter;
-import toni.foolproof.foundation.config.AllConfigs;
+    /** Set by the client: what to do when a server (the integrated one) stops. */
+    static volatile Runnable onServerStopping = () -> { };
 
-#if FABRIC
-    import net.fabricmc.api.ClientModInitializer;
-    import net.fabricmc.api.ModInitializer;
-    #if after_21_1
-    import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeConfigRegistry;
-    import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.client.ConfigScreenFactoryRegistry;
-    import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-    #endif
-
-    #if current_20_1
-    import fuzs.forgeconfigapiport.api.config.v2.ForgeConfigRegistry;
-    #endif
-#endif
-
-#if FORGE
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-#endif
-
-
-#if NEO
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-#endif
-
-
-#if FORGELIKE
-@Mod("foolproof")
-#endif
-public class Foolproof #if FABRIC implements ModInitializer, ClientModInitializer #endif
-{
-    public static final String MODNAME = "Foolproof";
-    public static final String ID = "foolproof";
-    public static final org.apache.logging.log4j.Logger LOGGER = LogManager.getLogger(MODNAME);
-    private static final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
-    private static final AtomicLong serverStartTime = new AtomicLong(0);
-
-    public static FoolproofPersistentData DATA;
-
-    public Foolproof(#if NEO IEventBus modEventBus, ModContainer modContainer #endif) {
-        #if FORGE
-        var context = FMLJavaModLoadingContext.get();
-        var modEventBus = context.getModEventBus();
-        #endif
-
-        #if FORGELIKE
-        modEventBus.addListener(this::commonSetup);
-        modEventBus.addListener(this::clientSetup);
-
-        AllConfigs.register((type, spec) -> {
-            #if FORGE
-            ModLoadingContext.get().registerConfig(type, spec);
-            #elif NEO
-            modContainer.registerConfig(type, spec);
-            #endif
-        });
-        #endif
+    private Foolproof() {
     }
 
-    public static boolean hasSeenWarning(String warning) {
-        return DATA.seenWarnings.contains(warning);
+    public static void init(Platform platform) {
+        Platform.set(platform);
+        PlaytestBoot.init();
+        AllConfigs.register();
+        LOG.info("{} loaded on {}", NAME, platform.loader());
     }
 
-
-    #if FABRIC @Override #endif
-    @SneakyThrows
-    public void onInitialize() {
-        #if FABRIC
-            AllConfigs.register((type, spec) -> {
-                #if AFTER_21_1
-                NeoForgeConfigRegistry.INSTANCE.register(Foolproof.ID, type, spec);
-                #else
-                ForgeConfigRegistry.INSTANCE.register(Foolproof.ID, type, spec);
-                #endif
-            });
-        #endif
-
-        VoidGraveReminder.init();
-        ServerLifecycleEvents.SERVER_STARTED.register(this::onServerStarted);
-        ServerLifecycleEvents.SERVER_STOPPING.register((server) -> {
-            DATA.save();
-        });
-
-        try {
-            Field log4jField = org.apache.logging.slf4j.Log4jLogger.class.getDeclaredField("logger");
-            log4jField.setAccessible(true);
-            Logger log4jLogger = (Logger) log4jField.get(MinecraftServer.LOGGER);
-
-            log4jLogger.addFilter(new AbstractFilter() {
-                @Override
-                public Result filter(LogEvent event) {
-                    String msg = event.getMessage().getFormattedMessage();
-                    if (msg != null && msg.contains("Can't keep up!")) {
-                        long elapsed = System.currentTimeMillis() - serverStartTime.get();
-                        if (serverStartTime.get() == 0 || elapsed < 120_000) {
-                            return Result.DENY;
-                        }
-                    }
-                    return Result.NEUTRAL;
-                }
-            });
-        } catch (Exception e) {
-            LOGGER.warn("Could not install log filter:");
-            LOGGER.warn(e.getMessage());
-        }
+    /** mixin/MinecraftServerMixin. */
+    public static void onServerStopping() {
+        onServerStopping.run();
     }
-
-    #if FABRIC @Override #endif
-    public void onInitializeClient() {
-        DATA = FoolproofPersistentData.load();
-
-        #if AFTER_21_1
-            #if FABRIC
-            ConfigScreenFactoryRegistry.INSTANCE.register(Foolproof.ID, ConfigurationScreen::new);
-            #endif
-        #endif
-
-        ClientEvents.init();
-    }
-
-    private void onServerStarted(MinecraftServer server) {
-        serverStartTime.set(System.currentTimeMillis());
-        scheduler.schedule(() -> {
-            System.out.println("[SERVER] The server is fully started and ready to join!");
-        }, 5, TimeUnit.SECONDS);
-    }
-
-    // Forg event stubs to call the Fabric initialize methods, and set up cloth config screen
-    #if FORGELIKE
-    public void commonSetup(FMLCommonSetupEvent event) { onInitialize(); }
-    public void clientSetup(FMLClientSetupEvent event) { onInitializeClient(); }
-    #endif
 }

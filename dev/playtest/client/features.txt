@@ -1,0 +1,25 @@
+# Foolproof's features that can be checked from inside the game.
+cmd time set 6000
+cmd gamemode creative @a
+cmd tp @a 0.5 -60 0.5 -90 0
+wait 40
+java mod_loaded
+java fp_crash_note
+java fp_resourcepack_title
+java fp_connection_help
+java fp_seen
+
+# the void reminder, as a whisper in chat
+java fp_void_reminder
+wait 20
+java fp_void_sent
+shot 01_void_reminder
+
+# the server-ready line of the integrated server (5 seconds after it started)
+wait 80
+java fp_server_ready
+
+# the quest book reminder (Immersive Messages) fades in 15 seconds after it is queued
+java fp_quests_hint
+wait 340
+shot 02_quests_hint

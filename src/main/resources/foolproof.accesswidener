@@ -1,5 +1,0 @@
-accessWidener v2 named
-accessible field net/minecraft/server/MinecraftServer LOGGER Lorg/slf4j/Logger;
-accessible field net/minecraft/client/gui/components/Button onPress Lnet/minecraft/client/gui/components/Button$OnPress;
-accessible class net/minecraft/client/gui/screens/worldselection/CreateWorldScreen$WorldTab
-mutable field net/minecraft/client/gui/components/Button onPress Lnet/minecraft/client/gui/components/Button$OnPress;
