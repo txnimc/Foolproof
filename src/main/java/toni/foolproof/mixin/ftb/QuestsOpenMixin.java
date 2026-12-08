@@ -9,6 +9,7 @@ import toni.foolproof.feature.QuestsHint;
 
 /** FTB Quests (optional, added by FoolproofMixinPlugin when installed): the player opened the quest screen. */
 @Pseudo
+@dev.kikugie.fletching_table.mixin.MixinIgnore // added by the mixin plugin, not by the generated list
 @Mixin(targets = "dev.ftb.mods.ftbquests.client.ClientQuestFile", remap = false)
 public class QuestsOpenMixin {
     @Inject(method = "openGui", at = @At("HEAD"), require = 0, remap = false)

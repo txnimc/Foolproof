@@ -2,7 +2,6 @@ package toni.foolproof;
 
 import toni.foolproof.config.AllConfigs;
 import toni.foolproof.platform.Platform;
-import toni.foolproof.playtest.PlaytestBoot;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -23,7 +22,6 @@ public final class Foolproof {
 
     public static void init(Platform platform) {
         Platform.set(platform);
-        PlaytestBoot.init();
         AllConfigs.register();
         LOG.info("{} loaded on {}", NAME, platform.loader());
     }
