@@ -33,7 +33,7 @@ public final class VoidGraveReminder {
         PlayerChatMessage message = PlayerChatMessage.unsigned(player.getUUID(), "Your grave is still accessible at Y=0!");
         var source = player.createCommandSourceStack();
         source.sendChatMessage(new OutgoingChatMessage.Player(message), false,
-            ChatType.bind(ChatType.MSG_COMMAND_INCOMING, source.registryAccess(), Component.literal("The Void")));
+            ChatType.bind(ChatType.MSG_COMMAND_INCOMING, source.getServer().registryAccess(), Component.literal("The Void")));
         sent++;
     }
 }
