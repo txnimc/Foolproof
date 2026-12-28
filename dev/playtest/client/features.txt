@@ -4,7 +4,6 @@ cmd gamemode creative @a
 cmd tp @a 0.5 -60 0.5 -90 0
 wait 40
 java mod_loaded
-java fp_crash_note
 java fp_resourcepack_title
 java fp_connection_help
 java fp_seen

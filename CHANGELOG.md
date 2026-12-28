@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2
+
+- Remove the AI note from crash reports, and the Discord URL setting only it used
+
 ## 2.0.1
 
 - Updated to 26.4.1

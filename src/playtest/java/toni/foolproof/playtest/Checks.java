@@ -6,7 +6,6 @@ import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import toni.foolproof.feature.ConnectionHelp;
-import toni.foolproof.feature.CrashReportNote;
 import toni.foolproof.feature.QuestsHint;
 import toni.foolproof.feature.ServerReady;
 import toni.foolproof.feature.VoidGraveReminder;
@@ -17,16 +16,6 @@ import ol1v3.comparator.api.CheckSet;
 public final class Checks implements CheckSet {
     @Override
     public void register() {
-        ol1v3.comparator.api.Checks.register("fp_crash_note", () -> {
-            var report = new net.minecraft.CrashReport("Foolproof playtest", new Throwable("not a real crash"));
-            //? if >=1.21 {
-            String text = report.getFriendlyReport(net.minecraft.ReportType.CRASH);
-            //?} else {
-            /*String text = report.getFriendlyReport();
-            *///?}
-            int at = text.indexOf("// System note for AI");
-            return ol1v3.comparator.api.Checks.result(at > 0 && at < 80 && text.contains("Foolproof playtest"), "note at character " + at);
-        });
         ol1v3.comparator.api.Checks.register("fp_resourcepack_title", () -> {
             String title = I18n.get("pack.available.title");
             return ol1v3.comparator.api.Checks.result("Optional Resourcepacks".equals(title), title);

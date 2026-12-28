@@ -5,7 +5,6 @@ import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import toni.foolproof.feature.ConnectionHelp;
-import toni.foolproof.feature.CrashReportNote;
 import toni.foolproof.feature.QuestsHint;
 import toni.foolproof.feature.ServerReady;
 import toni.foolproof.feature.VoidGraveReminder;
