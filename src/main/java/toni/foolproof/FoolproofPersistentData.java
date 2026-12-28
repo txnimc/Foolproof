@@ -42,7 +42,7 @@ public class FoolproofPersistentData {
         FoolproofPersistentData data = new FoolproofPersistentData();
         if (!Files.isRegularFile(file())) return data;
         try (Reader reader = Files.newBufferedReader(file(), StandardCharsets.UTF_8)) {
-            JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
+            JsonObject json = new JsonParser().parse(reader).getAsJsonObject();
             if (json.has("playtime")) data.playtime = json.get("playtime").getAsInt();
             if (json.has("seenWarnings")) json.getAsJsonArray("seenWarnings").forEach(e -> data.seenWarnings.add(e.getAsString()));
         } catch (Exception e) {

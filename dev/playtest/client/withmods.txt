@@ -1,0 +1,23 @@
+# With FTB Quests and a grave mod added to deps.dev_mods by hand (its own tier, withmods).
+cmd gamemode survival @a
+cmd gamerule doImmediateRespawn false
+wait 40
+java fp_death_before
+cmd kill @a
+wait 20
+java fp_death_sent 0
+java fp_respawn
+wait 40
+java fp_death_before
+cmd tp @a 0.5 -300 0.5
+until screen DeathScreen
+wait 20
+java fp_death_sent 1
+shot 01_void_death
+java fp_respawn
+wait 40
+java fp_ftb_open
+wait 20
+java fp_ftb_changed
+shot 02_quests
+close

@@ -1,13 +1,23 @@
-# The world type prompt (shown with BetterEnd / BetterNether's BCLib; forced on here): changing the world type on
-# the Create World screen asks first and keeps the old type until the player says yes.
+# The world type prompt (shown with BetterEnd / BetterNether's BCLib; forced on here): clicking World Type on the
+# Create World screen asks first and keeps the old type until the player says yes.
 wait 40
 java fp_worldtype_open
-wait 200
+until screen CreateWorldScreen
+# 1.19.2 Forge opens it, loads the data packs again and opens it once more
+wait 100
+until screen CreateWorldScreen
 screen create_world_open CreateWorldScreen
-java fp_worldtype_change
 wait 10
+java fp_worldtype_change
+wait 5
 screen prompt_open ConfirmScreen
 shot 01_prompt
-close
-wait 10
-close
+java fp_worldtype_cancel
+wait 5
+screen back_on_create_world CreateWorldScreen
+shot 02_kept
+java fp_worldtype_change
+wait 5
+java fp_worldtype_yes
+wait 5
+shot 03_changed

@@ -22,7 +22,8 @@ public final class QuestsHint {
     }
 
     public static boolean show() {
-        if (!Platform.get().isModLoaded("immersivemessages") || Minecraft.getInstance().player == null) return false;
+        //? if >=1.20 {
+        /*if (!Platform.get().isModLoaded("immersivemessages") || Minecraft.getInstance().player == null) return false;
         try {
             toni.foolproof.compat.ImmersiveHint.show("You can open Quests from the book in the top-left of your inventory!");
             shown++;
@@ -31,6 +32,9 @@ public final class QuestsHint {
             Foolproof.LOG.warn("Could not show the quest book reminder", e);
             return false;
         }
+        *///?} else {
+        return false;
+        //?}
     }
 
     /** FTB Quests opened its screen (mixin/ftb/QuestsOpenMixin): never remind again. */

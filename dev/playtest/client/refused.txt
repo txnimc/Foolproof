@@ -1,0 +1,7 @@
+# A connection to a port nobody listens on: the Disconnected screen explains what to check. The world stays open behind it.
+wait 40
+java fp_connect_refused
+until screen DisconnectedScreen
+wait 10
+java fp_connect_help
+shot 01_refused

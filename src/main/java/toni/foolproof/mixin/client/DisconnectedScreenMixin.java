@@ -19,6 +19,8 @@ public class DisconnectedScreenMixin {
     @Inject(method = "init", at = @At("HEAD"))
     private void foolproof$help(CallbackInfo ci) {
         Component better = ConnectionHelp.replacement(reason);
-        if (better != null) reason = better;
+        if (better == null) return;
+        reason = better;
+        ConnectionHelp.helped++;
     }
 }

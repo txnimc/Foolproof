@@ -38,6 +38,11 @@
         "targets": "all",
         "mode": "client",
         "script": "client/worldtype.txt"
+      },
+      {
+        "targets": "all",
+        "mode": "client",
+        "script": "client/refused.txt"
       }
     ],
     "worldtype": [
@@ -45,6 +50,20 @@
         "targets": "all",
         "mode": "client",
         "script": "client/worldtype.txt"
+      }
+    ],
+    "refused": [
+      {
+        "targets": "all",
+        "mode": "client",
+        "script": "client/refused.txt"
+      }
+    ],
+    "withmods": [
+      {
+        "targets": "all",
+        "mode": "client",
+        "script": "client/withmods.txt"
       }
     ]
   }

@@ -30,15 +30,6 @@ val t = extra["target"] as ModTarget
 // }
 
 repositories {
-    // TxniLib 2.0.0 and Immersive Messages 2.0.0 are not published yet: their jars come from the sibling projects'
-    // dist/ folders (coordinates local:<id>:<version>+<target>). Replace with Modrinth coordinates once released.
-    flatDir { dirs(rootProject.file("../txnilib/dist"), rootProject.file("../immersive-messages/dist")) }
-}
-
-repositories {
-    // TxniLib and the other ol1v3 mods (group dev.ol1v3)
-    maven("https://maven.ol1v3.dev/releases") {
-        name = "ol1v3"
-        content { includeGroup("dev.ol1v3") }
-    }
+    // TxniLib for these versions comes from the sibling folder (coordinates local:txnilib:<version>+<target>)
+    flatDir { dirs(rootProject.file("../txnilib/dist")) }
 }

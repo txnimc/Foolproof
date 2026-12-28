@@ -17,7 +17,7 @@ public final class FoolproofMixinPlugin implements IMixinConfigPlugin {
         List<String> mixins = new ArrayList<>();
         if (getClass().getClassLoader().getResource("dev/ftb/mods/ftbquests/client/ClientQuestFile.class") != null) {
             mixins.add("ftb.QuestsOpenMixin");
-            mixins.add("ftb.OtherButtonsPanelTopMixin");
+            mixins.add("ftb.OtherButtonsPanelBottomMixin");
         }
         return mixins;
     }
