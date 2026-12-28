@@ -46,11 +46,7 @@ public final class Checks implements CheckSet {
         ol1v3.comparator.api.Checks.register("fp_worldtype_open", () -> {
             Minecraft minecraft = Minecraft.getInstance();
             toni.foolproof.feature.WorldTypeGuard.forced = true;
-            //? if >=26.1 {
-            net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.openFresh(minecraft, () -> minecraft.gui.setScreen(null));
-            //?} else {
-            /*net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.openFresh(minecraft, null);
-            *///?}
+            net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.openFresh(minecraft, null);
             return ol1v3.comparator.api.Checks.result(true, "opening");
         });
         ol1v3.comparator.api.Checks.register("fp_worldtype_change", () -> {

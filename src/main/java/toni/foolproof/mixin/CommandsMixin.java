@@ -19,13 +19,11 @@ public class CommandsMixin {
 
     // 1.20.1 does not go through getParseException for ordinary commands: Brigadier throws while executing, and
     // performCommand prints the exception's message.
-    //? if <1.21 {
-    /*@Redirect(method = "performCommand", at = @At(value = "INVOKE", remap = false,
+    @Redirect(method = "performCommand", at = @At(value = "INVOKE", remap = false,
         target = "Lcom/mojang/brigadier/exceptions/CommandSyntaxException;getRawMessage()Lcom/mojang/brigadier/Message;"))
     private com.mojang.brigadier.Message foolproof$unknownCommandMessage(com.mojang.brigadier.exceptions.CommandSyntaxException exception) {
         if (exception.getType() == com.mojang.brigadier.exceptions.CommandSyntaxException.BUILT_IN_EXCEPTIONS.dispatcherUnknownCommand())
             return Component.literal("Unknown command! You may not have permission to use commands");
         return exception.getRawMessage();
     }
-    *///?}
 }
