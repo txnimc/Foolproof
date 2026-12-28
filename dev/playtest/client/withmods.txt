@@ -21,3 +21,5 @@ wait 20
 java fp_ftb_changed
 shot 02_quests
 close
+# for the next run
+java fp_quests_reset

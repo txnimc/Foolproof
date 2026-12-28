@@ -65,6 +65,13 @@
         "mode": "client",
         "script": "client/withmods.txt"
       }
+    ],
+    "quests": [
+      {
+        "targets": "all",
+        "mode": "client",
+        "script": "client/quests.txt"
+      }
     ]
   }
 }

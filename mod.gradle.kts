@@ -30,6 +30,6 @@ val t = extra["target"] as ModTarget
 // }
 
 repositories {
-    // TxniLib for these versions comes from the sibling folder (coordinates local:txnilib:<version>+<target>)
-    flatDir { dirs(rootProject.file("../txnilib/dist")) }
+    // TxniLib and Immersive Messages for these versions come from the sibling folders (local:<mod>:<version>+<target>)
+    flatDir { dirs(rootProject.file("../txnilib/dist"), rootProject.file("../immersive-messages/dist")) }
 }

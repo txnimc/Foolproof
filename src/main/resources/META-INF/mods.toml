@@ -27,3 +27,10 @@ mandatory = true
 versionRange = "[2.0.0,)"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies.${id}]]
+modId = "immersivemessages"
+mandatory = false
+versionRange = "[2.0.0,)"
+ordering = "AFTER"
+side = "CLIENT"

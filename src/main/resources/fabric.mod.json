@@ -20,5 +20,8 @@
     "java": ">=${java}",
     "txnilib": ">=2.0.0",
     "fabric": "*"
+  },
+  "suggests": {
+    "immersivemessages": ">=2.0.0"
   }
 }

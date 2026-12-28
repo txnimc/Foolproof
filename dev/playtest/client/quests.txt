@@ -1,0 +1,20 @@
+# The quest book reminder, with FTB Quests added to deps.dev_mods by hand (its own tier, quests).
+# Nothing here asks for the reminder: joining this world did. It fades in 15 seconds later and is gone after 26.
+hud on
+cmd time set 6000
+cmd gamemode survival @a
+cmd tp @a 0.5 -60 0.5 -90 0
+java fp_quests_joined
+until java fp_quests_showing within 900
+java fp_quests_showing
+shot 01_reminder
+until java fp_quests_over within 900
+
+# the quest book was opened: no reminder at the next join
+java fp_ftb_open
+wait 20
+java fp_quests_quiet
+shot 02_quests
+close
+# for the next run
+java fp_quests_reset

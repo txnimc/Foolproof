@@ -45,6 +45,37 @@ public final class Checks implements CheckSet {
             boolean shown = QuestsHint.show();
             return ol1v3.comparator.api.Checks.result(shown == Platform.get().isModLoaded("immersivemessages"), "shown " + shown);
         });
+        // with FTB Quests installed, client/quests.txt: joining the world queued the reminder, once
+        ol1v3.comparator.api.Checks.register("fp_quests_joined", () -> ol1v3.comparator.api.Checks.result(
+            Platform.get().isModLoaded("ftbquests") && QuestsHint.shown == 1 && !FoolproofClient.hasSeenWarning(QuestsHint.SEEN),
+            "FTB Quests " + Platform.get().isModLoaded("ftbquests") + ", reminders " + QuestsHint.shown + ", seen " + FoolproofClient.hasSeenWarning(QuestsHint.SEEN)));
+        // Immersive Messages draws it, and it is past its fade in (15 to 16 s) and before its fade out (25 s)
+        ol1v3.comparator.api.Checks.register("fp_quests_showing", () -> {
+            var message = message();
+            if (message == null) return ol1v3.comparator.api.Checks.result(false, "no message");
+            float seconds = message.animation.getCurrent();
+            return ol1v3.comparator.api.Checks.result(seconds > 16.5F && seconds < 24.5F && message.getRawText().getString().contains("open Quests"),
+                seconds + " s, " + message.getRawText().getString());
+        });
+        ol1v3.comparator.api.Checks.register("fp_quests_over", () -> ol1v3.comparator.api.Checks.result(message() == null, "message " + message()));
+        ol1v3.comparator.api.Checks.register("fp_quests_quiet", () -> {
+            int before = QuestsHint.shown;
+            QuestsHint.onJoin();
+            return ol1v3.comparator.api.Checks.result(FoolproofClient.hasSeenWarning(QuestsHint.SEEN) && QuestsHint.shown == before,
+                "seen " + FoolproofClient.hasSeenWarning(QuestsHint.SEEN) + ", reminders " + before + " then " + QuestsHint.shown);
+        });
+        ol1v3.comparator.api.Checks.register("fp_quests_reset", () -> {
+            try {
+                var field = FoolproofClient.class.getDeclaredField("data");
+                field.setAccessible(true);
+                var data = (FoolproofPersistentData) field.get(null);
+                data.seenWarnings.remove(QuestsHint.SEEN);
+                data.save();
+                return ol1v3.comparator.api.Checks.result(!FoolproofPersistentData.load().seenWarnings.contains(QuestsHint.SEEN), "forgotten");
+            } catch (ReflectiveOperationException e) {
+                return ol1v3.comparator.api.Checks.result(false, String.valueOf(e));
+            }
+        });
         // the world type prompt, without BCLib: open the Create World screen, then change the type like its button does
         ol1v3.comparator.api.Checks.register("fp_worldtype_open", () -> {
             Minecraft minecraft = Minecraft.getInstance();
@@ -142,6 +173,17 @@ public final class Checks implements CheckSet {
             toni.foolproof.FoolproofClient.markSeen("playtest");
             return ol1v3.comparator.api.Checks.result(toni.foolproof.FoolproofClient.hasSeenWarning("playtest") && FoolproofPersistentData.load().seenWarnings.contains("playtest"), "saved and read back");
         });
+    }
+
+    /** What Immersive Messages has on screen (or is waiting to fade in), null for nothing. */
+    private static toni.immersivemessages.api.ImmersiveMessage message() {
+        try {
+            var field = toni.immersivemessages.ImmersiveMessagesManager.class.getDeclaredField("currentTooltip");
+            field.setAccessible(true);
+            return (toni.immersivemessages.api.ImmersiveMessage) field.get(null);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     private static String typeBefore;
